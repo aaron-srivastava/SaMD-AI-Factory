@@ -1,0 +1,302 @@
+# AEGIS Protocol Template: IEC 62304 Class B Development
+#
+# This protocol defines the workflow phases, required artifacts, and compliance
+# gates for Class B medical device software development per IEC 62304.
+#
+# Class B applies when software failure could result in non-serious injury.
+# This requires architecture documentation and verification activities beyond
+# the minimum Class A requirements.
+
+[protocol]
+# Protocol metadata
+name = "IEC 62304 Class B Development"
+version = "1.0.0"
+safety_class = "B"
+description = "Standard development workflow for Class B SaMD with architecture and verification requirements"
+
+# Protocol-level settings
+[protocol.settings]
+# Minimum test coverage required for implementation phase gate
+min_test_coverage = 80
+# Whether to require static analysis to pass
+require_static_analysis = true
+# Default timeout for gate approvals (in hours)
+gate_timeout_hours = 72
+
+# =============================================================================
+# PHASE 1: REQUIREMENTS (IEC 62304 5.2)
+# =============================================================================
+[[phases]]
+name = "requirements"
+display_name = "Requirements Analysis"
+iec_clause = "5.2"
+description = "Define and analyze software requirements including safety requirements"
+
+# Artifacts that must be produced in this phase
+required_artifacts = [
+    "SRS",              # Software Requirements Specification
+    "hazard_analysis",  # Initial hazard analysis for software
+]
+
+# Optional artifacts that may be produced
+optional_artifacts = [
+    "use_cases",
+    "user_stories",
+]
+
+# Technicians that may work on this phase
+technicians = [
+    "regulatory",
+    "risk",
+    "documentation",
+]
+
+# Gate configuration
+[phases.gate]
+# Approvals required to pass the gate
+approvals = ["regulatory"]
+# Additional gate conditions
+conditions = { requirements_coverage = 100 }
+# Human approval required?
+human_required = false
+
+# =============================================================================
+# PHASE 2: ARCHITECTURE (IEC 62304 5.3)
+# =============================================================================
+[[phases]]
+name = "architecture"
+display_name = "Software Architecture Design"
+iec_clause = "5.3"
+description = "Define software architecture and identify SOUP components"
+
+required_artifacts = [
+    "SAD",          # Software Architecture Document
+    "soup_list",    # List of SOUP with risk assessment
+]
+
+optional_artifacts = [
+    "interface_specs",
+    "security_analysis",
+]
+
+technicians = [
+    "architect",
+    "risk",
+    "documentation",
+]
+
+# This phase depends on requirements completion
+depends_on = ["requirements"]
+
+[phases.gate]
+approvals = ["architect", "regulatory"]
+human_required = false
+
+# =============================================================================
+# PHASE 3: DETAILED DESIGN (IEC 62304 5.4)
+# =============================================================================
+[[phases]]
+name = "detailed_design"
+display_name = "Software Detailed Design"
+iec_clause = "5.4"
+description = "Create detailed design for software units"
+
+# For Class B, detailed design is optional but recommended
+# Set to empty array if not required
+required_artifacts = [
+    "SDD",          # Software Detailed Design (optional for B, included for rigor)
+    "unit_specs",   # Unit specifications
+]
+
+optional_artifacts = [
+    "sequence_diagrams",
+    "state_machines",
+]
+
+technicians = [
+    "architect",
+    "developer",
+    "documentation",
+]
+
+depends_on = ["architecture"]
+
+[phases.gate]
+approvals = ["architect"]
+human_required = false
+
+# =============================================================================
+# PHASE 4: IMPLEMENTATION (IEC 62304 5.5)
+# =============================================================================
+[[phases]]
+name = "implementation"
+display_name = "Software Unit Implementation"
+iec_clause = "5.5"
+description = "Implement and verify software units"
+
+required_artifacts = [
+    "source_code",      # Implemented source code
+    "unit_tests",       # Unit test code
+    "code_review",      # Code review records
+]
+
+optional_artifacts = [
+    "static_analysis_report",
+]
+
+technicians = [
+    "developer",
+    "tester",
+    "configuration",
+]
+
+depends_on = ["detailed_design"]
+
+[phases.gate]
+# Automated checks for implementation gate
+conditions = {
+    test_coverage = 80,           # Minimum 80% coverage
+    static_analysis = "pass",     # Static analysis must pass
+    unit_tests = "pass"           # All unit tests must pass
+}
+approvals = ["quality"]
+human_required = false
+
+# =============================================================================
+# PHASE 5: INTEGRATION (IEC 62304 5.6)
+# =============================================================================
+[[phases]]
+name = "integration"
+display_name = "Software Integration Testing"
+iec_clause = "5.6"
+description = "Integrate software units and perform integration testing"
+
+required_artifacts = [
+    "integration_tests",    # Integration test code
+    "integration_report",   # Integration test results
+]
+
+optional_artifacts = [
+    "interface_test_report",
+]
+
+technicians = [
+    "tester",
+    "developer",
+]
+
+depends_on = ["implementation"]
+
+[phases.gate]
+conditions = { integration_tests = "pass" }
+approvals = ["quality"]
+human_required = false
+
+# =============================================================================
+# PHASE 6: VERIFICATION (IEC 62304 5.7)
+# =============================================================================
+[[phases]]
+name = "verification"
+display_name = "Software System Testing"
+iec_clause = "5.7"
+description = "Perform system testing and verify traceability"
+
+required_artifacts = [
+    "system_tests",         # System test cases
+    "test_reports",         # Test execution reports
+    "RTM",                  # Requirements Traceability Matrix
+    "verification_report",  # Summary verification report
+]
+
+optional_artifacts = [
+    "regression_test_report",
+    "performance_test_report",
+]
+
+technicians = [
+    "tester",
+    "regulatory",
+    "documentation",
+]
+
+depends_on = ["integration"]
+
+[phases.gate]
+conditions = {
+    system_tests = "pass",
+    trace_complete = true   # All requirements traced to tests
+}
+approvals = ["qa", "regulatory"]
+human_required = false
+
+# =============================================================================
+# PHASE 7: RELEASE (IEC 62304 5.8)
+# =============================================================================
+[[phases]]
+name = "release"
+display_name = "Software Release"
+iec_clause = "5.8"
+description = "Package and release software with complete documentation"
+
+required_artifacts = [
+    "release_package",      # Deployable software package
+    "release_notes",        # Release notes document
+    "installation_guide",   # Installation instructions
+]
+
+optional_artifacts = [
+    "user_manual",
+    "deployment_validation",
+]
+
+technicians = [
+    "release",
+    "configuration",
+    "documentation",
+]
+
+depends_on = ["verification"]
+
+[phases.gate]
+conditions = {
+    all_tasks_complete = true,
+    dhf_complete = true,        # Design History File complete
+    risk_acceptable = true      # Residual risks evaluated and accepted
+}
+approvals = ["qa", "regulatory", "management"]
+# For Class B, formal review is required but not necessarily signatures
+human_required = true
+
+# =============================================================================
+# PROTOCOL-LEVEL RULES
+# =============================================================================
+
+# Rules that apply across all phases
+[rules]
+# Traceability requirements
+traceability = {
+    # Requirements must trace to: tests
+    requirements = ["tests"],
+    # Risks must trace to: requirements, controls
+    risks = ["requirements", "controls"],
+}
+
+# Artifact retention period (in years)
+retention_years = 10
+
+# Allowed to skip detailed_design for Class B?
+allow_skip_detailed_design = true
+
+# Maximum time a task can be in progress before escalation (hours)
+task_stall_threshold_hours = 24
+
+# =============================================================================
+# TEMPLATE VARIABLES
+# =============================================================================
+
+# Variables that can be customized per-product
+[variables]
+product_name = "{{PRODUCT_NAME}}"
+product_version = "{{PRODUCT_VERSION}}"
+safety_class = "B"
+regulatory_market = "FDA"  # FDA, CE, etc.
