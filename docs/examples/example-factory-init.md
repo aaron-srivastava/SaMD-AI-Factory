@@ -352,7 +352,7 @@ aegis project add myproduct /nonexistent/path
 
 ## Related Documentation
 
-- [Factory Concept](../.aegis/concepts/Factory.md) - Factory architecture
+- [Factory Concept](../.aegis/docs/concepts/Factory.md) - Factory architecture
 - [Quick Reference](../quick-reference.md) - CLI command cheat sheet
 - [Protocol Example](example-protocol-class-b.toml) - Protocol format
 - [Release Example](example-release-structure.md) - Release structure

@@ -39,9 +39,9 @@ Repository:
 
 ## Features
 
-- **Dev Containers**: standardize the toolchain via `.devcontainer/` so contributors and agents run with consistent dependencies. See `docs/.aegis/design/development-environment.md`.
-- **`.aegis/` tooling**: keep skills, agents, templates, and utilities in `.aegis/` for discoverability and reviewability. See `docs/.aegis/design/aegis-directory.md`.
-- **Upstream inspirations**: adapt ideas from `mitkox/ai-coding-factory`, `steveyegge/gastown`, and `obra/superpowers`. See `docs/.aegis/design/upstream-inspirations.md`.
+- **Dev Containers**: standardize the toolchain via `.devcontainer/` so contributors and agents run with consistent dependencies. See `.aegis/docs/design/development-environment.md`.
+- **`.aegis/` tooling**: keep skills, agents, templates, and utilities in `.aegis/` for discoverability and reviewability. See `.aegis/docs/design/aegis-directory.md`.
+- **Upstream inspirations**: adapt ideas from `mitkox/ai-coding-factory`, `steveyegge/gastown`, and `obra/superpowers`. See `.aegis/docs/design/upstream-inspirations.md`.
 
 ## Installation
 

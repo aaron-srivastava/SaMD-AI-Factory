@@ -28,9 +28,9 @@ When in doubt:
 - Place new documents in the most specific existing subfolder; do not create new top-level folders without explicit instruction.
 - Follow these common patterns:
   - End-user docs → top-level files in `docs/` and `docs/examples/`
-  - AEGIS framework concepts → `docs/.aegis/concepts/`
-  - AEGIS framework design docs (features, architecture) → `docs/.aegis/design/`
-  - Historical working docs (drafts) → `docs/.aegis/drafts/`
+  - AEGIS framework concepts → `.aegis/docs/concepts/`
+  - AEGIS framework design docs (features, architecture) → `.aegis/docs/design/`
+  - Historical working docs (drafts) → `.aegis/docs/drafts/`
   - Policies and Standards Reference → `docs/policies/` or `docs/standards/` (read-only unless task explicitly involves them).
 - After documentation updates, review changed pages and any directly-linked pages to ensure they continue to follow this guide.
 

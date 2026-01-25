@@ -293,9 +293,9 @@ Useful outcomes despite unreliable processes—persistent tasks ensure completio
 ## Quick Links
 
 - [Glossary](glossary.md) - Term definitions
-- [Factory](.aegis/concepts/Factory.md) - Workspace concept
-- [Technicians](.aegis/concepts/Technicians.md) - Worker agents
-- [Workflows](.aegis/concepts/Workflows.md) - Lifecycle phases
-- [Releases](.aegis/concepts/Releases.md) - Work tracking
-- [Orchestration](.aegis/design/Orchestration.md) - Coordination
+- [Factory](.aegis/docs/concepts/Factory.md) - Workspace concept
+- [Technicians](.aegis/docs/concepts/Technicians.md) - Worker agents
+- [Workflows](.aegis/docs/concepts/Workflows.md) - Lifecycle phases
+- [Releases](.aegis/docs/concepts/Releases.md) - Work tracking
+- [Orchestration](.aegis/docs/design/Orchestration.md) - Coordination
 - [Examples](examples/) - Sample files

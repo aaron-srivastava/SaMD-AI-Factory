@@ -427,15 +427,12 @@ These diagrams are designed for:
 - **Terminal display** using monospace fonts
 - **Conversion** to graphical formats using tools like:
   - [Mermaid](https://mermaid.js.org/) (for supported renderers)
-  - [PlantUML](https://plantuml.com/)
-  - [Graphviz](https://graphviz.org/)
-  - [Excalidraw](https://excalidraw.com/)
 
 For formal documentation, these ASCII diagrams can be recreated in vector graphics formats (SVG, PDF) using diagramming tools.
 
 ## Related Documents
 
-- [Technical Architecture](.aegis/design/technical-architecture.md) - Component details
-- [Orchestration](.aegis/design/Orchestration.md) - Coordination patterns
-- [Workflows](.aegis/concepts/Workflows.md) - Lifecycle phases
-- [Factory](.aegis/concepts/Factory.md) - Workspace structure
+- [Technical Architecture](.aegis/docs/design/technical-architecture.md) - Component details
+- [Orchestration](.aegis/docs/design/Orchestration.md) - Coordination patterns
+- [Workflows](.aegis/docs/concepts/Workflows.md) - Lifecycle phases
+- [Factory](.aegis/docs/concepts/Factory.md) - Workspace structure

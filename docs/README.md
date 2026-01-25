@@ -16,14 +16,14 @@ A decentralized multi-agent orchestration layer for IEC 62304 compliant medical 
 
 ## Documentation Structure
 
-High-level folders under `docs/` are intended for end users. AEGIS framework internals (concepts, design notes, and historical drafts) live under `docs/.aegis/`.
+High-level folders under `docs/` are intended for end users. AEGIS framework internals (concepts, design notes, and historical drafts) live under `.aegis/docs/`.
 
 ```
 docs/
-├── .aegis/             # AEGIS framework internals
-│   ├── concepts/       # Core concepts and mental models
-│   ├── design/         # Technical architecture and design decisions
-│   └── drafts/         # Working documents (historical reference)
+├── .aegis/docs/         # AEGIS framework internals
+│   ├── concepts/        # Core concepts and mental models
+│   ├── design/          # Technical architecture and design decisions
+│   └── drafts/          # Working documents (historical reference)
 ├── examples/           # Sample files and walkthroughs
 ├── policies/           # QMS policies (company-specific)
 ├── standards/          # Regulatory standards (company-specific)
@@ -49,11 +49,11 @@ docs/
 
 | Document | Description |
 |----------|-------------|
-| [Factory](.aegis/concepts/Factory.md) | Root workspace containing Products |
-| [Technicians](.aegis/concepts/Technicians.md) | Ephemeral worker agents (8 types) |
-| [Workflows](.aegis/concepts/Workflows.md) | IEC 62304 lifecycle phases |
-| [Releases](.aegis/concepts/Releases.md) | Work tracking and delivery units |
-| [Work Management](.aegis/concepts/work-management.md) | Tasks, Triggers, and state |
+| [Factory](.aegis/docs/concepts/Factory.md) | Root workspace containing Products |
+| [Technicians](.aegis/docs/concepts/Technicians.md) | Ephemeral worker agents (8 types) |
+| [Workflows](.aegis/docs/concepts/Workflows.md) | IEC 62304 lifecycle phases |
+| [Releases](.aegis/docs/concepts/Releases.md) | Work tracking and delivery units |
+| [Work Management](.aegis/docs/concepts/work-management.md) | Tasks, Triggers, and state |
 
 ### Examples
 
@@ -73,27 +73,27 @@ docs/
 
 | Document | Description |
 |----------|-------------|
-| [Technical Architecture](.aegis/design/technical-architecture.md) | System components and technology stack |
-| [Orchestration](.aegis/design/Orchestration.md) | Agent coordination (SPEC, DOIT, NDI) |
-| [Architecture Decision](.aegis/design/architecture-decision.md) | Why Gastown over MAF |
+| [Technical Architecture](.aegis/docs/design/technical-architecture.md) | System components and technology stack |
+| [Orchestration](.aegis/docs/design/Orchestration.md) | Agent coordination (SPEC, DOIT, NDI) |
+| [Architecture Decision](.aegis/docs/design/architecture-decision.md) | Why Gastown over MAF |
 | [Architecture Diagrams](architecture-diagrams.md) | Visual representations |
 
 ### Implementation
 
 | Document | Description |
 |----------|-------------|
-| [Implementation Roadmap](.aegis/design/implementation-roadmap.md) | 6-phase development plan |
-| [AEGIS CLI](.aegis/design/aegis-cli.md) | CLI command design |
-| [AEGIS Directory](.aegis/design/aegis-directory.md) | `.aegis/` folder structure |
-| [Development Environment](.aegis/design/development-environment.md) | Devcontainer setup |
+| [Implementation Roadmap](.aegis/docs/design/implementation-roadmap.md) | 6-phase development plan |
+| [AEGIS CLI](.aegis/docs/design/aegis-cli.md) | CLI command design |
+| [AEGIS Directory](.aegis/docs/design/aegis-directory.md) | `.aegis/` folder structure |
+| [Development Environment](.aegis/docs/design/development-environment.md) | Devcontainer setup |
 
 ### Background
 
 | Document | Description |
 |----------|-------------|
-| [Upstream Inspirations](.aegis/design/upstream-inspirations.md) | Source projects and adaptations |
-| [Documentation Templates](.aegis/design/documentation-templates-and-export.md) | RDM templates, DOCX export |
-| [AI Tooling Compatibility](.aegis/design/ai-tooling-compatibility.md) | Align AGENTS/skills/MCP across agent runtimes |
+| [Upstream Inspirations](.aegis/docs/design/upstream-inspirations.md) | Source projects and adaptations |
+| [Documentation Templates](.aegis/docs/design/documentation-templates-and-export.md) | RDM templates, DOCX export |
+| [AI Tooling Compatibility](.aegis/docs/design/ai-tooling-compatibility.md) | Align AGENTS/skills/MCP across agent runtimes |
 
 ---
 
@@ -103,7 +103,7 @@ docs/
 
 | Resource | Location |
 |----------|----------|
-| IEC 62304 compliance guidance | [Drafts: Safety Classification](.aegis/drafts/safety_classification.md) |
+| IEC 62304 compliance guidance | [Drafts: Safety Classification](.aegis/docs/drafts/safety_classification.md) |
 | Standards (company-specific) | [standards/](standards/) |
 | Policies (company-specific) | [policies/](policies/) |
 
@@ -117,27 +117,27 @@ All IEEE-formatted citations used in documentation are indexed in [references.md
 
 ### Quality/Regulatory
 
-- [Safety Classification](.aegis/drafts/safety_classification.md) - Class A/B/C rigor
-- [Workflows](.aegis/concepts/Workflows.md) - Compliance gates
+- [Safety Classification](.aegis/docs/drafts/safety_classification.md) - Class A/B/C rigor
+- [Workflows](.aegis/docs/concepts/Workflows.md) - Compliance gates
 - [Protocol Template](examples/example-protocol-class-b.toml) - Gate definitions
 
 ### Architects
 
-- [Technical Architecture](.aegis/design/technical-architecture.md) - System design
-- [Orchestration](.aegis/design/Orchestration.md) - Agent coordination
-- [Architecture Decision](.aegis/design/architecture-decision.md) - Design rationale
+- [Technical Architecture](.aegis/docs/design/technical-architecture.md) - System design
+- [Orchestration](.aegis/docs/design/Orchestration.md) - Agent coordination
+- [Architecture Decision](.aegis/docs/design/architecture-decision.md) - Design rationale
 
 ### Developers
 
 - [Quick Reference](quick-reference.md) - CLI commands
-- [Implementation Roadmap](.aegis/design/implementation-roadmap.md) - Build phases
+- [Implementation Roadmap](.aegis/docs/design/implementation-roadmap.md) - Build phases
 - [Agent Definition](examples/example-agent-definition.md) - Technician format
 
 ### Project Managers
 
-- [Releases](.aegis/concepts/Releases.md) - Work tracking
+- [Releases](.aegis/docs/concepts/Releases.md) - Work tracking
 - [Release Structure](examples/example-release-structure.md) - Example release
-- [Factory](.aegis/concepts/Factory.md) - Multi-product management
+- [Factory](.aegis/docs/concepts/Factory.md) - Multi-product management
 
 ---
 
@@ -191,16 +191,16 @@ These documents contain working notes and explorations that informed the officia
 
 | Document | Description |
 |----------|-------------|
-| [claude_plan.md](.aegis/drafts/claude_plan.md) | Original Gastown-based AEGIS plan |
-| [initial.md](.aegis/drafts/initial.md) | MAF exploration (alternative approach) |
-| [safety_classification.md](.aegis/drafts/safety_classification.md) | Class A/B/C rigor analysis |
-| [fast_development.md](.aegis/drafts/fast_development.md) | Rapid development considerations |
-| [submissions.md](.aegis/drafts/submissions.md) | Regulatory submission notes |
+| [claude_plan.md](.aegis/docs/drafts/claude_plan.md) | Original Gastown-based AEGIS plan |
+| [initial.md](.aegis/docs/drafts/initial.md) | MAF exploration (alternative approach) |
+| [safety_classification.md](.aegis/docs/drafts/safety_classification.md) | Class A/B/C rigor analysis |
+| [fast_development.md](.aegis/docs/drafts/fast_development.md) | Rapid development considerations |
+| [submissions.md](.aegis/docs/drafts/submissions.md) | Regulatory submission notes |
 
 ---
 
 ## Quick Links
 
 - [Glossary](glossary.md) | [Quick Reference](quick-reference.md) | [Examples](examples/)
-- [Factory](.aegis/concepts/Factory.md) | [Technicians](.aegis/concepts/Technicians.md) | [Workflows](.aegis/concepts/Workflows.md) | [Releases](.aegis/concepts/Releases.md)
-- [Architecture](.aegis/design/technical-architecture.md) | [Orchestration](.aegis/design/Orchestration.md) | [Roadmap](.aegis/design/implementation-roadmap.md)
+- [Factory](.aegis/docs/concepts/Factory.md) | [Technicians](.aegis/docs/concepts/Technicians.md) | [Workflows](.aegis/docs/concepts/Workflows.md) | [Releases](.aegis/docs/concepts/Releases.md)
+- [Architecture](.aegis/docs/design/technical-architecture.md) | [Orchestration](.aegis/docs/design/Orchestration.md) | [Roadmap](.aegis/docs/design/implementation-roadmap.md)

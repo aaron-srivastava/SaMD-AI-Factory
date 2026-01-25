@@ -221,5 +221,5 @@ Upon task completion, you produce:
 ## References
 
 - [IEC 62304:2006/AMD 1:2015](https://www.iso.org/standard/45557.html) - Clause 5.5
-- [AEGIS Technicians Concept](../.aegis/concepts/Technicians.md)
-- [AEGIS Traceability Guide](../.aegis/concepts/Workflows.md#traceability)
+- [AEGIS Technicians Concept](../.aegis/docs/concepts/Technicians.md)
+- [AEGIS Traceability Guide](../.aegis/docs/concepts/Workflows.md#traceability)
