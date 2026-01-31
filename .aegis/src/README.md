@@ -8,3 +8,6 @@
 - Docker
 - tmux
 - opencode CLI on host (for `opencode attach`)
+
+## Installation
+See `INSTALL.md` for Homebrew install instructions.
