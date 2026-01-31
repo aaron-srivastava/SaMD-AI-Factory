@@ -1,0 +1,31 @@
+project_name: aegis
+
+builds:
+  - id: aegis
+    main: ./cmd/aegis
+    binary: aegis
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - darwin
+      - linux
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - id: default
+    builds:
+      - aegis
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+
+brews:
+  - name: aegis
+    homepage: https://github.com/SaMD-AI-Factory/SaMD-AI-Factory
+    description: Medical device agent orchestration CLI
+    folder: homebrew/Formula
+    tap:
+      owner: SaMD-AI-Factory
+      name: SaMD-AI-Factory
+    install: |
+      bin.install "aegis"
